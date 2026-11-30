@@ -1,0 +1,13 @@
+{
+  "actorSpecification": 1,
+  "name": "eu-company-registry",
+  "title": "EU Company Registry Lookup (France, Norway, Finland, Czechia)",
+  "description": "Search official government company registers by name or registration number and get one clean, normalized record per company: legal name, ID, VAT, status, legal form, address, industry codes, officers, dates.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "./Dockerfile"
+}
