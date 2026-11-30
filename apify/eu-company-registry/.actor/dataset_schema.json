@@ -1,0 +1,19 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Companies",
+      "transformation": {
+        "fields": ["country", "name", "registrationNumber", "vatNumber", "status", "legalForm", "incorporationDate", "address.full", "industryCodes", "employees", "website", "sourceUrl"],
+        "flatten": ["address"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "address.full": {"label": "Address"},
+          "sourceUrl": {"label": "Registry page", "format": "link"}
+        }
+      }
+    }
+  }
+}

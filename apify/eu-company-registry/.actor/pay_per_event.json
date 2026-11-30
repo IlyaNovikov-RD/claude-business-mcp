@@ -1,0 +1,7 @@
+{
+  "company": {
+    "eventTitle": "Company record",
+    "eventDescription": "One normalized company record returned from an official registry.",
+    "eventPriceUsd": 0.004
+  }
+}

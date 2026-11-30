@@ -1,0 +1,52 @@
+{
+  "title": "EU Company Registry Lookup",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "searchTerms": {
+      "title": "Company names to search",
+      "type": "array",
+      "description": "Company names or keywords. Each term is searched in every selected country.",
+      "editor": "stringList",
+      "prefill": ["equinor"]
+    },
+    "registrationNumbers": {
+      "title": "Registration numbers",
+      "type": "array",
+      "description": "Exact lookups. Prefix with the country to skip the others, e.g. NO:923609016, FR:552032534, FI:0112038-9, CZ:45274649.",
+      "editor": "stringList"
+    },
+    "countries": {
+      "title": "Countries",
+      "type": "array",
+      "description": "Registries to query. Leave empty for all.",
+      "editor": "select",
+      "items": {
+        "type": "string",
+        "enum": ["FR", "NO", "FI", "CZ"],
+        "enumTitles": ["France (Sirene / RNE)", "Norway (Brønnøysund)", "Finland (PRH / YTJ)", "Czechia (ARES)"]
+      },
+      "default": ["FR", "NO", "FI", "CZ"]
+    },
+    "maxResultsPerQuery": {
+      "title": "Max results per search term and country",
+      "type": "integer",
+      "description": "Caps how many companies (and charges) one search term returns per country.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "activeOnly": {
+      "title": "Active companies only",
+      "type": "boolean",
+      "description": "Skip dissolved, bankrupt or closed companies.",
+      "default": false
+    },
+    "includeRawData": {
+      "title": "Include raw registry data",
+      "type": "boolean",
+      "description": "Adds the untouched registry response under `raw`.",
+      "default": false
+    }
+  }
+}
